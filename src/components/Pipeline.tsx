@@ -1,3 +1,4 @@
+import { Arrow } from './Icon';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Text } from '../data';
@@ -89,14 +90,14 @@ export function Pipeline() {
         <div className="pipeline-foot">
           <div className="steppers">
             <button type="button" className="chip" onClick={() => pick((active + stages.length - 1) % stages.length)} aria-label={t(['Previous step', 'Vorheriger Schritt'])}>←</button>
-            <button type="button" className="chip" onClick={() => pick((active + 1) % stages.length)} aria-label={t(['Next step', 'Nächster Schritt'])}>→</button>
+            <button type="button" className="chip" onClick={() => pick((active + 1) % stages.length)} aria-label={t(['Next step', 'Nächster Schritt'])}><Arrow /></button>
             {!reduced && (
               <button type="button" className="chip" aria-pressed={auto} onClick={() => setAuto(!auto)}>
                 {auto ? t(['Auto-play on', 'Automatisch: an']) : t(['Auto-play off', 'Automatisch: aus'])}
               </button>
             )}
           </div>
-          <a className="link" href={href.project('hr')}>{t(['Full case study', 'Ganze Fallstudie'])} →</a>
+          <a className="link" href={href.project('hr')}>{t(['Full case study', 'Ganze Fallstudie'])} <Arrow /></a>
         </div>
       </div>
     </Section>

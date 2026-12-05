@@ -1,3 +1,4 @@
+import { Arrow } from './Icon';
 import { motion } from 'motion/react';
 import { links, now, roles } from '../data';
 import { useT } from '../lang';
@@ -25,22 +26,25 @@ export function Hero() {
           <motion.div className="actions" {...rise(0.4)}>
             <a className="btn primary" href={href.work}>{t(['See my projects', 'Projekte ansehen'])}</a>
             <a className="btn" href={href.about}>{t(['My background', 'Mein Werdegang'])}</a>
-            <a className="btn icon-btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a className="btn icon-btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a className="btn icon-btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow out /></a>
+            <a className="btn icon-btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow out /></a>
           </motion.div>
         </div>
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.8 }}>
-          <Tilt className="portrait" strength={6}>
-            <Portrait3D src="./images/portrait.webp" depth="./images/portrait-depth.webp" alt="Muhammad Suleman" />
-            <span className="scan" aria-hidden="true" />
-          </Tilt>
+        <motion.div className="portrait-wrap" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.8 }}>
+          <div className="frame-marks">
+            <Tilt className="portrait" strength={6}>
+              <Portrait3D src="./images/portrait.webp" depth="./images/portrait-depth.webp" alt="Muhammad Suleman" />
+              <span className="scan" aria-hidden="true" />
+            </Tilt>
+          </div>
+          <p className="portrait-meta" aria-hidden="true"><span><b>Fig. 01</b> · {t(['Depth relief', 'Tiefenrelief'])}</span><span>{t(['Interactive', 'Interaktiv'])}</span></p>
         </motion.div>
       </div>
       <motion.ul className="wrap now" {...rise(0.6)} aria-label={t(['Right now', 'Aktuell'])}>
         {now.map((item, i) => (
           <li key={i}>
             <span className="tag">{t(item.label)}</span>
-            {item.to ? <a href={href.project(item.to)}>{t(item.text)} →</a> : <span>{t(item.text)}</span>}
+            {item.to ? <a href={href.project(item.to)}>{t(item.text)} <Arrow /></a> : <span>{t(item.text)}</span>}
           </li>
         ))}
       </motion.ul>

@@ -1,3 +1,4 @@
+import { Arrow, Glyph } from './Icon';
 import type { Project } from '../data';
 import { useT } from '../lang';
 import { href } from '../router';
@@ -13,7 +14,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
   return (
     <Tilt className={`panel project ${large ? 'large' : ''}`}>
       <div className="card-top">
-        <span className="icon" aria-hidden="true">{project.icon}</span>
+        <span className="icon" aria-hidden="true"><Glyph glyph={project.icon} /></span>
         <span className="year">{project.year}</span>
       </div>
       <StatusPill project={project} />
@@ -21,7 +22,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
       <p>{t(project.tagline)}</p>
       {large && project.results && <ul className="wins">{project.results.slice(0, 2).map((r, i) => <li key={i}>{t(r)}</li>)}</ul>}
       <ul className="tags">{project.tags.slice(0, large ? 6 : 4).map((tag) => <li key={tag}>{tag}</li>)}</ul>
-      <span className="more" aria-hidden="true">{t(['Read case study', 'Fallstudie lesen'])} →</span>
+      <span className="more" aria-hidden="true">{t(['Read case study', 'Fallstudie lesen'])} <Arrow /></span>
     </Tilt>
   );
 }

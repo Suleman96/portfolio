@@ -1,3 +1,4 @@
+import { Arrow } from './Icon';
 import { animate, useInView, useReducedMotion } from 'motion/react';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { metrics, type Metric } from '../data';
@@ -45,7 +46,7 @@ export function Metrics() {
             <Counter metric={metric} />
             <p>{t(metric.label)}</p>
             {metric.project
-              ? <a className="where stretch" href={href.project(metric.project)}>{metric.where} →</a>
+              ? <a className="where stretch" href={href.project(metric.project)}>{metric.where} <Arrow /></a>
               : <span className="where">{metric.where}</span>}
           </Tilt>
         ))}

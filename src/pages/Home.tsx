@@ -1,3 +1,4 @@
+import { Arrow } from '../components/Icon';
 import { Hero } from '../components/Hero';
 import { Metrics } from '../components/Metrics';
 import { Pipeline } from '../components/Pipeline';
@@ -19,12 +20,12 @@ export function Home() {
           <div className="featured">
             {projects.filter((p) => p.featured).map((p) => <ProjectCard key={p.id} project={p} large />)}
           </div>
-          <a className="btn more-btn" href={href.work}>{`${t(['All projects', 'Alle Projekte'])} (${projects.length})`} →</a>
+          <a className="btn more-btn" href={href.work}>{`${t(['All projects', 'Alle Projekte'])} (${projects.length})`} <Arrow /></a>
         </Section>
         <Pipeline />
         <Section id="journey" tag="now" title={['Where I work now', 'Wo ich gerade arbeite']}>
           <Timeline items={jobs.filter((j) => j.now)} />
-          <a className="btn more-btn" href={href.about}>{t(['Full journey, skills and education', 'Ganzer Werdegang, Kenntnisse und Ausbildung'])} →</a>
+          <a className="btn more-btn" href={href.about}>{t(['Full journey, skills and education', 'Ganzer Werdegang, Kenntnisse und Ausbildung'])} <Arrow /></a>
         </Section>
       </main>
     </>

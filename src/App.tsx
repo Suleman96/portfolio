@@ -1,3 +1,4 @@
+import { Arrow } from './components/Icon';
 import { motion, MotionConfig, useScroll } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Section } from './components/Section';
@@ -19,12 +20,12 @@ function Contact({ lang }: { lang: Lang }) {
   const t = (x: Pair) => tr(x, lang);
   return (
     <Section id="contact" tag="contact" title={['Get in touch', 'Kontakt aufnehmen']}>
-      <div className="panel contact">
+      <div className="panel contact frame-marks">
         <h3>{t(['Have a process that should run itself?', 'Ein Prozess, der von selbst laufen sollte?'])}</h3>
         <p>{t(['The best way to reach me is a message on LinkedIn. You can also browse my code on GitHub or send an email.', 'Am besten erreichen Sie mich per Nachricht auf LinkedIn. Meinen Code finden Sie auf GitHub, und eine E-Mail geht natürlich auch.'])}</p>
         <div className="actions">
-          <a className="btn primary" href={links.linkedin} {...external}>{t(['Message me on LinkedIn', 'Auf LinkedIn schreiben'])} ↗</a>
-          <a className="btn" href={links.github} {...external}>GitHub ↗</a>
+          <a className="btn primary" href={links.linkedin} {...external}>{t(['Message me on LinkedIn', 'Auf LinkedIn schreiben'])} <Arrow out /></a>
+          <a className="btn" href={links.github} {...external}>GitHub <Arrow out /></a>
           <a className="btn" href={`mailto:${links.email}`}>{t(['Email', 'E-Mail'])}</a>
         </div>
       </div>
@@ -48,8 +49,8 @@ function Footer({ lang, nav }: { lang: Lang; nav: [string, string, Pair][] }) {
         <div>
           <h4>{t(['Connect', 'Vernetzen'])}</h4>
           <ul>
-            <li><a href={links.linkedin} {...external}>LinkedIn ↗</a></li>
-            <li><a href={links.github} {...external}>GitHub ↗</a></li>
+            <li><a href={links.linkedin} {...external}>LinkedIn <Arrow out /></a></li>
+            <li><a href={links.github} {...external}>GitHub <Arrow out /></a></li>
             <li><a href={`mailto:${links.email}`}>{t(['Email', 'E-Mail'])}</a></li>
           </ul>
         </div>

@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * The portrait as a 2.5D scene. A depth map, estimated locally with Depth Anything V2,
  * shifts each pixel by its distance from the camera as the pointer moves, so the face
- * turns in 3D. Falls back to the plain photo without WebGL or with reduced motion.
+ * turns in 3D, and a light that follows the pointer shades it using normals from the same map. Falls back to the plain photo without WebGL or with reduced motion.
  */
 const VERTEX = `attribute vec2 p; varying vec2 uv;
 void main() { uv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
 
 const FRAGMENT = `precision mediump float;
-uniform sampler2D photo; uniform sampler2D depth; uniform vec2 look; varying vec2 uv;
+uniform sampler2D photo; uniform sampler2D depth; uniform vec2 look; uniform vec2 texel; varying vec2 uv;
 void main() {
   // Three refinement steps: sample the depth where the shifted ray lands, not where it started.
   vec2 at = uv;
@@ -17,7 +17,14 @@ void main() {
     float d = texture2D(depth, at).r;
     at = uv + look * (d - .42) * .065;
   }
-  gl_FragColor = texture2D(photo, at);
+  vec4 color = texture2D(photo, at);
+  // Surface normal from the depth map's slope, lit by a key light that follows the pointer.
+  float dx = texture2D(depth, at + vec2(texel.x * 2., 0.)).r - texture2D(depth, at - vec2(texel.x * 2., 0.)).r;
+  float dy = texture2D(depth, at + vec2(0., texel.y * 2.)).r - texture2D(depth, at - vec2(0., texel.y * 2.)).r;
+  vec3 normal = normalize(vec3(-dx * 6., dy * 6., 1.));
+  vec3 light = normalize(vec3(look.x * .9, -look.y * .9, 1.));
+  float shade = .86 + .26 * max(dot(normal, light), 0.) - .12 * (1. - normal.z);
+  gl_FragColor = vec4(color.rgb * shade, color.a);
 }`;
 
 function load(src: string) {
@@ -63,6 +70,7 @@ export function Portrait3D({ src, depth, alt }: { src: string; depth: string; al
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const lookAt = gl.getUniformLocation(program, 'look');
+    const texelAt = gl.getUniformLocation(program, 'texel');
 
     const texture = (img: HTMLImageElement, unit: number, name: string) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
@@ -107,6 +115,7 @@ export function Portrait3D({ src, depth, alt }: { src: string; depth: string; al
       el.height = photo.naturalHeight;
       texture(photo, 0, 'photo');
       texture(map, 1, 'depth');
+      gl.uniform2f(texelAt, 1 / map.naturalWidth, 1 / map.naturalHeight);
       setReady(true);
       observer.observe(el);
       addEventListener('pointermove', move);

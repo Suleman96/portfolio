@@ -1,3 +1,5 @@
+import { Check } from 'lucide-react';
+import { Arrow, Glyph } from '../components/Icon';
 import { motion } from 'motion/react';
 import { Section } from '../components/Section';
 import { Tilt } from '../components/Tilt';
@@ -17,8 +19,8 @@ export function About() {
           <p className="lead">{t(['I am a mechanical engineer and 3D product designer. As a technical designer in research, I took products from customer requirements through CAD, simulation and prototypes to delivery. I then moved to Germany for a Master\'s in Artificial Intelligence, and today I build software that takes manual work out of real business processes.', 'Ich bin Maschinenbauingenieur und 3D-Produktdesigner. Als technischer Konstrukteur in der Forschung habe ich Produkte von den Kundenanforderungen über CAD, Simulation und Prototypen bis zur Lieferung entwickelt. Danach kam ich für einen Master in Künstlicher Intelligenz nach Deutschland, und heute baue ich Software, die Handarbeit aus echten Geschäftsprozessen herausnimmt.'])}</p>
           <p className="lead about-more">{t(['The engineering habits stayed with me: measure first, test properly and document everything so others can take over.', 'Die Ingenieursgewohnheiten sind geblieben: erst messen, sauber testen und alles so dokumentieren, dass andere übernehmen können.'])}</p>
           <div className="actions">
-            <a className="btn primary" href={links.linkedin} target="_blank" rel="noopener noreferrer">{t(['Connect on LinkedIn', 'Auf LinkedIn vernetzen'])} ↗</a>
-            <a className="btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a className="btn primary" href={links.linkedin} target="_blank" rel="noopener noreferrer">{t(['Connect on LinkedIn', 'Auf LinkedIn vernetzen'])} <Arrow out /></a>
+            <a className="btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow out /></a>
           </div>
         </div>
         <img className="about-photo" src="./images/portrait.webp" alt="" width="900" height="1050" loading="lazy" />
@@ -32,7 +34,7 @@ export function About() {
         <div className="grid">
           {skills.map((group, i) => (
             <Tilt key={i} className="panel skill">
-              <h3><span aria-hidden="true">{group.icon}</span> {t(group.name)}</h3>
+              <h3><span className="group-icon"><Glyph glyph={group.icon} size={18} /></span> {t(group.name)}</h3>
               <ul className="tags big">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </Tilt>
           ))}
@@ -50,7 +52,7 @@ export function About() {
               <h3>{t(e.degree)}</h3>
               <p className="org">{e.school} · {t(e.place)}</p>
               <ul className="points">{e.lines.map((l, j) => <li key={j}>{t(l)}</li>)}</ul>
-              {e.project && <a className="chip" href={href.project(e.project)}>{t(['Read the thesis case study', 'Fallstudie zur Masterarbeit'])} →</a>}
+              {e.project && <a className="chip" href={href.project(e.project)}>{t(['Read the thesis case study', 'Fallstudie zur Masterarbeit'])} <Arrow /></a>}
             </Tilt>
           ))}
         </div>
@@ -61,7 +63,7 @@ export function About() {
           {certificates.map((c) => (
             <Tilt key={c.issuer} className="panel cert">
               <div className="cert-head"><span className="issuer">{c.issuer}</span><span className="tag">{c.year ? `${c.year} · ` : ''}{c.items.length}</span></div>
-              <ul>{c.items.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+              <ul>{c.items.map((item) => <li key={item}><Check size={14} strokeWidth={2.4} aria-hidden="true" />{item}</li>)}</ul>
             </Tilt>
           ))}
         </div>

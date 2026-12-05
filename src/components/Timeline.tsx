@@ -1,3 +1,4 @@
+import { Arrow, Glyph } from './Icon';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { useRef } from 'react';
 import { projects, type Job } from '../data';
@@ -28,9 +29,9 @@ export function Timeline({ items }: { items: Job[] }) {
               <div className="job-links">
                 {job.projects?.map((id) => {
                   const project = projects.find((p) => p.id === id)!;
-                  return <a key={id} className="chip" href={href.project(id)}>{project.icon} {t(project.title)}</a>;
+                  return <a key={id} className="chip" href={href.project(id)}><Glyph glyph={project.icon} size={14} /> {t(project.title)}</a>;
                 })}
-                {job.link && <a className="chip" href={job.link.url} target="_blank" rel="noopener noreferrer">GitHub: {t(job.link.label)} ↗</a>}
+                {job.link && <a className="chip" href={job.link.url} target="_blank" rel="noopener noreferrer">GitHub: {t(job.link.label)} <Arrow out /></a>}
               </div>
             )}
           </Tilt>

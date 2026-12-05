@@ -1,3 +1,4 @@
+import { Arrow, Glyph } from '../components/Icon';
 import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { StatusPill } from '../components/ProjectCard';
@@ -41,7 +42,7 @@ export function ProjectPage({ id }: { id: string }) {
     <main id="main" tabIndex={-1} className="page wrap case">
       <a className="link" href={href.work}>← {t(['All projects', 'Alle Projekte'])}</a>
       <motion.header initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="case-head">
-        <span className="case-icon" aria-hidden="true">{project.icon}</span>
+        <span className="case-icon" aria-hidden="true"><Glyph glyph={project.icon} size={28} /></span>
         <StatusPill project={project} />
         <h1 className="page-title">{t(project.title)}</h1>
         <p className="lead">{t(project.tagline)}</p>
@@ -63,13 +64,13 @@ export function ProjectPage({ id }: { id: string }) {
       {project.visual === 'proq' && <ProqVisual />}
       {(project.links || project.note) && (
         <div className="case-links">
-          {project.links?.map((l) => <a key={l.url} className="btn primary" href={l.url} target="_blank" rel="noopener noreferrer">{t(l.label)} ↗</a>)}
+          {project.links?.map((l) => <a key={l.url} className="btn primary" href={l.url} target="_blank" rel="noopener noreferrer">{t(l.label)} <Arrow out /></a>)}
           {project.note && <p className="note">{t(project.note)}</p>}
         </div>
       )}
       <nav className="pager" aria-label={t(['More projects', 'Weitere Projekte'])}>
         <a className="panel" href={href.project(prev.id)}><span className="tag">← {t(['Previous', 'Vorheriges'])}</span>{t(prev.title)}</a>
-        <a className="panel" href={href.project(next.id)}><span className="tag">{t(['Next', 'Nächstes'])} →</span>{t(next.title)}</a>
+        <a className="panel" href={href.project(next.id)}><span className="tag">{t(['Next', 'Nächstes'])} <Arrow /></span>{t(next.title)}</a>
       </nav>
     </main>
   );
