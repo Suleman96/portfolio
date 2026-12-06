@@ -335,8 +335,8 @@ export const languages: { name: Text; level: Text; value: number }[] = [
   { name: ['German', 'Deutsch'], level: ['Conversational (B1/B2), improving', 'Gesprächssicher (B1/B2), im Ausbau'], value: 60 },
   { name: 'Urdu', level: ['Native', 'Muttersprache'], value: 100 },
   { name: 'Punjabi', level: ['Native', 'Muttersprache'], value: 100 },
-  { name: ['Arabic', 'Arabisch'], level: ['Basic', 'Grundkenntnisse'], value: 20 },
-  { name: ['Japanese', 'Japanisch'], level: ['Basic', 'Grundkenntnisse'], value: 15 },
+  { name: ['Japanese', 'Japanisch'], level: ['Basic', 'Grundkenntnisse'], value: 22 },
+  { name: ['Arabic', 'Arabisch'], level: ['Basic', 'Grundkenntnisse'], value: 14 },
 ];
 
 export const interests: Text[] = [['Hiking', 'Wandern'], ['Travelling', 'Reisen'], ['Reading', 'Lesen'], ['Watching movies', 'Filme schauen'], ['Graphic design', 'Grafikdesign']];

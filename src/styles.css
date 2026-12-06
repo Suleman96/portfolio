@@ -316,12 +316,6 @@ color-scheme:light}
 [data-theme=light] .contact{background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(13,148,136,.08)),#fff}
 [data-theme=light] .hop.verdict{--c:#dc2626;background:#fef2f2;border-color:#fecaca}
 [data-theme=light] .is-bad{background:#dc2626}
-.outside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.4rem;align-items:center}
-.outside figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.outside img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:scale .5s}
-.outside figure:hover img{scale:1.05}
-.outside figcaption{position:absolute;left:.6rem;bottom:.6rem;font:.72rem var(--mono);color:#fff;background:rgba(6,8,15,.65);backdrop-filter:blur(6px);padding:.2rem .6rem;border-radius:99px}
-@media(max-width:420px){.outside{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== Refinement pass (Dec 2026): "engineering drawing" identity =====
    Solid accents instead of gradient washes, hairline rules with tick marks, registration
@@ -367,3 +361,26 @@ section>.tag::after{content:"";flex:1;max-width:14rem;height:7px;border-bottom:1
 .contact.frame-marks::before{top:10px;left:10px}.contact.frame-marks::after{bottom:10px;right:10px}
 .degree .chip{white-space:normal}
 [data-theme=light] .gradient{background:none}
+
+/* About: 2D line drawing with an inspection lens that develops the photo. */
+:root{--paper:#d6f0f7;--ink:#082f49}
+[data-theme=light]{--paper:#ffffff;--ink:#4338ca}
+.sketch-wrap{width:100%;max-width:320px;justify-self:center}
+.sketch{position:relative;display:block;width:100%;aspect-ratio:6/7;padding:0;border-radius:20px;overflow:hidden;cursor:crosshair;background:rgba(var(--c1),.05) var(--grid);border:1px solid rgba(var(--c1),.3);--r:0px}
+.sketch-paper,.sketch-ink,.sketch-photo{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.sketch-paper{background:var(--paper)}
+.sketch-ink{background:var(--ink)}
+.sketch-photo{object-fit:cover;clip-path:circle(var(--r) at var(--lx) var(--ly));transition:clip-path .35s cubic-bezier(.4,0,.2,1)}
+.sketch.has-lens{--r:78px}.sketch.has-lens .sketch-photo{transition:clip-path .35s cubic-bezier(.4,0,.2,1),0s}
+.sketch.is-open{--r:150%}.sketch.is-open .sketch-photo{transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.sketch-lens{position:absolute;left:var(--lx);top:var(--ly);width:calc(var(--r) * 2);height:calc(var(--r) * 2);translate:-50% -50%;border:1.5px solid var(--cyan);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .25s,width .35s,height .35s}
+.sketch-lens::before,.sketch-lens::after{content:"";position:absolute;background:var(--cyan)}
+.sketch-lens::before{left:50%;top:-8px;bottom:-8px;width:1px;-webkit-mask:linear-gradient(#000 8px,transparent 8px calc(100% - 8px),#000 0);mask:linear-gradient(#000 8px,transparent 8px calc(100% - 8px),#000 0)}
+.sketch-lens::after{top:50%;left:-8px;right:-8px;height:1px;-webkit-mask:linear-gradient(90deg,#000 8px,transparent 8px calc(100% - 8px),#000 0);mask:linear-gradient(90deg,#000 8px,transparent 8px calc(100% - 8px),#000 0)}
+.sketch.has-lens:not(.is-open) .sketch-lens{opacity:1}
+.sketch:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+[data-theme=light] .sketch{box-shadow:0 24px 50px -24px rgba(var(--c1),.4)}
+.hint-tap{display:none}
+@media(hover:none){.hint-hover{display:none}.hint-tap{display:inline}}
+@media(max-width:700px){.sketch-wrap{max-width:240px;order:-1}}
+.interests{align-self:start}

@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { Arrow, Glyph } from '../components/Icon';
 import { motion } from 'motion/react';
 import { Section } from '../components/Section';
+import { SketchPortrait } from '../components/SketchPortrait';
 import { Tilt } from '../components/Tilt';
 import { Timeline } from '../components/Timeline';
 import { awards, certificates, education, interests, jobs, languages, links, skills } from '../data';
@@ -23,7 +24,7 @@ export function About() {
             <a className="btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow out /></a>
           </div>
         </div>
-        <img className="about-photo" src="./images/portrait.webp" alt="" width="900" height="1050" loading="lazy" />
+        <SketchPortrait />
       </div>
 
       <Section id="experience" tag="experience" title={['The journey so far', 'Mein Weg bisher']}>
@@ -93,15 +94,9 @@ export function About() {
               ))}
             </ul>
           </div>
-          <div className="panel outside">
-            <figure>
-              <img src="./images/berlin.webp" alt={t(['Muhammad Suleman on the steps of the Reichstag building in Berlin', 'Muhammad Suleman auf den Stufen des Reichstagsgebäudes in Berlin'])} width="640" height="640" loading="lazy" />
-              <figcaption>{t(['Berlin, my home base', 'Berlin, mein Zuhause'])}</figcaption>
-            </figure>
-            <div>
-              <h3>{t(['Outside work', 'Außerhalb der Arbeit'])}</h3>
-              <ul className="tags big">{interests.map((x, i) => <li key={i}>{t(x)}</li>)}</ul>
-            </div>
+          <div className="panel interests">
+            <h3>{t(['Outside work', 'Außerhalb der Arbeit'])}</h3>
+            <ul className="tags big">{interests.map((x, i) => <li key={i}>{t(x)}</li>)}</ul>
           </div>
         </div>
       </Section>
