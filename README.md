@@ -1,5 +1,7 @@
 # Muhammad Suleman: portfolio
 
+Live: **https://suleman96.github.io/portfolio/** · Older one-page CV: https://suleman96.github.io/cv_portfolio/
+
 React, TypeScript, Vite and Motion. English and German.
 
 ## See it on your computer
